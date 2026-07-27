@@ -147,4 +147,7 @@ with tab3:
         
     st.markdown("---")
     st.write("Bảng tính chi tiết tất cả mặt hàng:")
-    st.dataframe(df_processed[['Product', 'Annual_Demand', 'Unit_Cost', 'Holding_Cost', 'Safety_Stock', 'ROP', 'EOQ']], use_container_width=True)
+    st.dataframe(df_processed[['Product', 'ABC_Class', 'Current_Stock', 'ROP', 'Status']].style.map(
+        lambda x: 'background-color: #ffcccc' if '🔴' in str(x) else (
+            'background-color: #ffffcc' if '🟡' in str(x) else ''), subset=['Status']
+    ), use_container_width=True)
