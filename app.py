@@ -102,7 +102,9 @@ with tab1:
     st.plotly_chart(fig_abc, use_container_width=True)
     
     st.subheader("2. Cảnh báo rủi ro (Cháy hàng / Đọng vốn)")
-    st.dataframe(df_processed[['Product', 'ABC_Class', 'Current_Stock', 'ROP', 'Status']].style.applymap(
+    
+    # ĐOẠN CODE ĐÃ ĐƯỢC SỬA LỖI (Dùng .map thay vì .applymap)
+    st.dataframe(df_processed[['Product', 'ABC_Class', 'Current_Stock', 'ROP', 'Status']].style.map(
         lambda x: 'background-color: #ffcccc' if '🔴' in str(x) else ('background-color: #ffffcc' if '🟡' in str(x) else ''), subset=['Status']
     ), use_container_width=True)
 
@@ -147,7 +149,4 @@ with tab3:
         
     st.markdown("---")
     st.write("Bảng tính chi tiết tất cả mặt hàng:")
-    st.dataframe(df_processed[['Product', 'ABC_Class', 'Current_Stock', 'ROP', 'Status']].style.map(
-        lambda x: 'background-color: #ffcccc' if '🔴' in str(x) else (
-            'background-color: #ffffcc' if '🟡' in str(x) else ''), subset=['Status']
-    ), use_container_width=True)
+    st.dataframe(df_processed[['Product', 'Annual_Demand', 'Unit_Cost', 'Holding_Cost', 'Safety_Stock', 'ROP', 'EOQ']], use_container_width=True)
